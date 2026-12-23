@@ -39,11 +39,17 @@ export default function NewsListCard({
         <Image
           resizeMode="cover"
           source={{ uri: article.urlToImage }}
-          style={[styles.thumb, compact ? styles.thumbCompact : styles.thumbHome]}
+          style={[
+            styles.thumb,
+            compact ? styles.thumbCompact : styles.thumbHome,
+          ]}
         />
       ) : (
         <View
-          style={[styles.thumb, compact ? styles.thumbCompact : styles.thumbHome]}
+          style={[
+            styles.thumb,
+            compact ? styles.thumbCompact : styles.thumbHome,
+          ]}
         >
           <LinearGradient
             colors={["#dbeafe", "#eff6ff"]}
@@ -54,7 +60,12 @@ export default function NewsListCard({
       )}
 
       <View style={styles.content}>
-        <Text style={styles.categoryText}>{category}</Text>
+        <View style={styles.categoryContainer}>
+          <Text style={styles.categoryText}>{category}</Text>
+          <Text style={styles.dateText}>
+            {formatArticleDate(article.publishedAt)}
+          </Text>
+        </View>
         <Text
           numberOfLines={compact ? 3 : 2}
           style={[styles.title, compact && styles.titleCompact]}
@@ -71,8 +82,6 @@ export default function NewsListCard({
               {author}
             </Text>
           </View>
-
-          <Text style={styles.dateText}>{formatArticleDate(article.publishedAt)}</Text>
         </View>
       </View>
     </Pressable>
@@ -115,10 +124,11 @@ const styles = StyleSheet.create({
     gap: 5,
     justifyContent: "center",
   },
+  categoryContainer:{flexDirection:"row", gap:"12px", alignItems:"center", justifyContent:"flex-start"},
   dateText: {
-    color: "#98A2B3",
     fontSize: 13,
     fontWeight: "500",
+    marginTop:2
   },
   metaRow: {
     alignItems: "center",
